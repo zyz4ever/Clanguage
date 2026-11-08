@@ -172,5 +172,60 @@ int main()
 
     //如果希望整数除以整数得到浮点数，将其中一个整数变成浮点数
     printf("%f\n",5/(2*1.0));
+
+    int count = 0;
+    unsigned int m,n;
+    //在一行中输入两个数字，第一个数字是随机数,第二个数字猜测的最大次数
+    scanf("%d %d",&m,&n);
+    while (1)
+    {
+        //从键盘上输入一个数字来猜
+        int x;
+        scanf("%d",&x);
+        //统计猜测的次数
+        count++;
+        //判断猜测的数字是否超过了n,如果超过了n 则提示Game Over 并且循环结束
+        if(count > n)
+        {
+            printf("Game Over\n");
+            break;
+        }
+        //如果没有超过n次
+        else
+        {
+            //输入的数字是否为一个负数，如果是 提示Game Over 并且循环结束
+            if (x<0)
+            {
+                printf("Game Over\n");
+                break;
+            }
+            //将输入的数字和随机数进行比较
+            //如果相等
+            if(x==m)
+            {
+                //如果猜测的次数为1 提示Bingo 循环结束
+                if(1==count)
+                    printf("Bingo!\n");
+                else if(count>1 && count <=3)//如果猜测的次数 三次以内提示Lucky You! 循环结束
+                    printf("Lucky You!\n");
+                else if(count>3 && count<=n)
+                //如果超过3次但是小于等于n次提示Good Guess! 循环结束
+                    printf("Good Guess!\n");
+                break;
+            }
+            //如果大于随机数 提示Too big
+            else if (x > m)
+            {
+                printf("Too big\n");
+            }
+            //如果小于随机数 提示Too small
+            else
+            {
+                printf("Too small\n");
+            }
+        }
+
+
+    }
     return 0;
 }
